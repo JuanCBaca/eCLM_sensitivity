@@ -96,6 +96,14 @@ source("run_analysis.R")
 
 The main analysis uses the input data included in this repository. The original CLM NetCDF data are only required if the prepared data for Figure S4 need to be regenerated.
 
+
+## License
+
+The software code in this repository is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+This license applies to the software code and does not automatically apply to data files or third-party materials included in the repository.
+
+
 ## Data availability
 
 The original CLM station NetCDF data used to prepare the data for Figure S4 are archived separately on Zenodo.
