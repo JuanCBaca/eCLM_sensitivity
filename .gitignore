@@ -1,0 +1,12 @@
+
+# RStudio project-specific files
+.Rproj.user/
+
+# R temporary and session files
+.Rhistory
+.RData
+.Ruserdata
+
+# OS-specific files
+.DS_Store
+Thumbs.db

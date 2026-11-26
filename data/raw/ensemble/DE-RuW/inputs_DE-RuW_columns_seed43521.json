@@ -1,0 +1,9 @@
+{
+  "columns": [
+    "medlynslope",
+    "psi50",
+    "krmax",
+    "kmax",
+    "rootprof_beta"
+  ]
+}
