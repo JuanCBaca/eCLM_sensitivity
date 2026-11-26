@@ -109,3 +109,5 @@ This license applies to the software code and does not automatically apply to da
 The original CLM station NetCDF data used to prepare the data for Figure S4 are archived separately on Zenodo.
 
 **Zenodo DOI:** [To be added]
+
+A snapshot of this repository is archived on Zenodo: https://doi.org/10.5281/zenodo.24566467 
