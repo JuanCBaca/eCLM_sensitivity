@@ -8,7 +8,7 @@ The study investigates the sensitivity of simulated water and carbon fluxes to s
 
 ## Repository structure
 
-```
+```text
 github_eCLM_sensitivity/
 ├── data/
 │   ├── raw/
@@ -32,6 +32,8 @@ github_eCLM_sensitivity/
 └── github_eCLM_sensitivity.Rproj
 ```
 
+The script `prepare_psi_comparison_data.R` is a separate preparation script and is not part of the numbered sequence executed by `run_analysis.R`.
+
 ## Data
 
 The `data/` directory contains the data required for the analysis.
@@ -39,8 +41,6 @@ The `data/` directory contains the data required for the analysis.
 - `data/raw/` contains the original input data included in this repository.
 - `data/processed/` contains prepared data files used as inputs by the analysis scripts, including the RDS files required to generate Figure S4.
 - `data/derived/` contains data generated during the analysis.
-
-The original CLM station NetCDF files used to prepare the data for Figure S4 are not included in this repository. They are archived separately on Zenodo.
 
 The script `prepare_psi_comparison_data.R` can be used to regenerate the prepared RDS files from the original observation and CLM data. This preparation step is optional for running the main analysis, provided the prepared RDS files are available in `data/processed/`.
 
@@ -50,15 +50,7 @@ The analysis is organised into individual R scripts in the `scripts/` directory.
 
 The scripts include data processing, model performance evaluation, parameter sensitivity analysis, statistical analyses, and the generation of figures and tables for the manuscript.
 
-The main workflow is executed using:
-
-```r
-source("run_analysis.R")
-```
-
-The master script runs the analysis scripts in sequence and generates the corresponding figures, tables and intermediate data.
-
-Individual scripts can also be run separately from the RStudio project, provided their required input data are available.
+The master script, `run_analysis.R`, executes the analysis scripts in sequence. Individual scripts can also be run separately from the RStudio project, provided their required input data are available.
 
 ## Figures and tables
 
@@ -68,14 +60,26 @@ The figures and tables provided in this repository represent the results generat
 
 ## Requirements
 
-The analysis was conducted using R.
+The analysis was developed using **R version 4.6.0**.
 
-The scripts were tested with:
+The following R packages are required:
 
-- **R version:** 4.6.0 (2026-04-24 ucrt)
-- **Platform:** x86_64-w64-mingw32
-
-Required R packages are loaded in the individual scripts and in `scripts/00_project_settings.R`.
+```r
+install.packages(c(
+  "ggh4x",
+  "here",
+  "lubridate",
+  "ncdf4",
+  "patchwork",
+  "pdftools",
+  "readxl",
+  "rnaturalearth",
+  "rnaturalearthdata",
+  "sf",
+  "tidyverse",
+  "vegan"
+))
+```
 
 ## Reproducibility
 
@@ -84,7 +88,11 @@ To reproduce the analysis:
 1. Download or clone this repository.
 2. Open the RStudio project.
 3. Ensure that the required R packages are installed.
-4. Run `run_analysis.R`.
+4. Run the main script:
+
+```r
+source("run_analysis.R")
+```
 
 The main analysis uses the input data included in this repository. The original CLM NetCDF data are only required if the prepared data for Figure S4 need to be regenerated.
 
@@ -93,7 +101,3 @@ The main analysis uses the input data included in this repository. The original 
 The original CLM station NetCDF data used to prepare the data for Figure S4 are archived separately on Zenodo.
 
 **Zenodo DOI:** [To be added]
-
-## Citation
-
-[Add the manuscript citation once published.]
